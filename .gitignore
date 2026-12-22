@@ -1,0 +1,13 @@
+.data/
+.venv/
+.gradle/
+build/
+node_modules/
+fraud/data/
+fraud/models.joblib
+__pycache__/
+.pytest_cache/
+.DS_Store
+core/src/main/resources/static/
+
+PLAN.md

@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: ${KEEL_DB_URL:jdbc:postgresql://127.0.0.1:55432/keel}
+    username: ${KEEL_DB_USER:postgres}
+    password: ${KEEL_DB_PASSWORD:}
+    hikari: { maximum-pool-size: 20 }
+  threads: { virtual: { enabled: true } }
+  kafka:
+    bootstrap-servers: ${KEEL_KAFKA:127.0.0.1:9092}
+    consumer: { group-id: keel-activity, auto-offset-reset: earliest }
+    producer:
+      acks: all
+      properties: { max.block.ms: 2000, delivery.timeout.ms: 5000, request.timeout.ms: 3000, linger.ms: 5 }
+server:
+  port: ${KEEL_PORT:8080}
+  address: ${KEEL_BIND:127.0.0.1}
+management:
+  endpoints: { web: { exposure: { include: "health,prometheus" } } }
+keel:
+  demo: ${KEEL_DEMO:false}
+  workers: true
+  public: ${KEEL_PUBLIC:false}
+  admin-key: ${KEEL_ADMIN_KEY:}
+  kafka: ${KEEL_KAFKA_ENABLED:true}
+  fraud-url: ${KEEL_FRAUD_URL:http://127.0.0.1:8001}
+  partner-url: ${KEEL_PARTNER_URL:http://127.0.0.1:${server.port}/partner}
+  partner-timeout-ms: 1500

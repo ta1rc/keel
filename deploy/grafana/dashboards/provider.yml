@@ -1,0 +1,3 @@
+apiVersion: 1
+providers:
+  - { name: keel, type: file, options: { path: /etc/grafana/provisioning/dashboards } }

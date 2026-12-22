@@ -1,0 +1,48 @@
+# For a local cluster. Expects images keel:local and keel-fraud:local, a PostgreSQL reachable as "db",
+# Kafka as "kafka", and: kubectl create secret generic keel-db --from-literal=password=...
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: fraud }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: fraud } }
+  template:
+    metadata: { labels: { app: fraud } }
+    spec:
+      containers:
+        - name: fraud
+          image: keel-fraud:local
+          ports: [{ containerPort: 8001 }]
+          readinessProbe: { httpGet: { path: /health, port: 8001 } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: fraud }
+spec: { selector: { app: fraud }, ports: [{ port: 8001 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: keel }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: keel } }
+  template:
+    metadata: { labels: { app: keel } }
+    spec:
+      containers:
+        - name: keel
+          image: keel:local
+          ports: [{ containerPort: 8080 }]
+          env:
+            - { name: KEEL_DB_URL, value: "jdbc:postgresql://db:5432/keel" }
+            - { name: KEEL_DB_PASSWORD, valueFrom: { secretKeyRef: { name: keel-db, key: password } } }
+            - { name: KEEL_KAFKA, value: "kafka:9092" }
+            - { name: KEEL_FRAUD_URL, value: "http://fraud:8001" }
+            - { name: KEEL_BIND, value: "0.0.0.0" }
+          readinessProbe: { httpGet: { path: /actuator/health, port: 8080 } }
+          resources: { requests: { memory: 384Mi, cpu: 250m }, limits: { memory: 768Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: keel }
+spec: { selector: { app: keel }, ports: [{ port: 80, targetPort: 8080 }] }

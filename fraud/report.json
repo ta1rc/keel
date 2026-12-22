@@ -1,0 +1,29 @@
+{
+  "payments": 68113,
+  "fraud_rate": 0.011201973191608063,
+  "test_payments": 15353,
+  "test_fraud": 158,
+  "models": {
+    "simple rule": {
+      "held": 0.01875854881782062,
+      "precision": 0.052083333333333336,
+      "recall": 0.0949367088607595,
+      "value_recall": 0.12900550148743148,
+      "average_precision": 0.01425876081201299
+    },
+    "logistic": {
+      "held": 0.012896502312251677,
+      "precision": 0.4444444444444444,
+      "recall": 0.5569620253164557,
+      "value_recall": 0.7209026500796968,
+      "average_precision": 0.5006910767033058
+    },
+    "boosted": {
+      "held": 0.013743242363056081,
+      "precision": 0.6208530805687204,
+      "recall": 0.8291139240506329,
+      "value_recall": 0.8890558792440807,
+      "average_precision": 0.8288704141697801
+    }
+  }
+}

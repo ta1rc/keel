@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Uses the Gradle wrapper when present, else an installed Gradle.
+cd "$(dirname "$0")"
+if [ -x ./gradlew ]; then exec ./gradlew -q "$@"; else exec gradle -q "$@"; fi
